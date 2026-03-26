@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Tasks</title>
+</head>
+<body>
+
+<h2>JavaScript Tasks</h2>
+
+<button onclick="calculateOrder()">Restaurant Order System</button>
+<br><br>
+<button onclick="employeeSalary()">Employee Salary Calculator</button>
+<script>
+function calculateOrder() {
+    let burger = 500;
+    let pizza = 1200;
+    let drink = 200;
+
+    let item = prompt("Enter item (burger / pizza / drink):").toLowerCase();
+    let quantity = parseInt(prompt("Enter quantity:"));
+
+    let price = 0;
+
+    if (item === "burger") {
+        price = burger * quantity;
+    } else if (item === "pizza") {
+        price = pizza * quantity;
+    } else if (item === "drink") {
+        price = drink * quantity;
+    } else {
+        alert("Invalid item");
+        return;
+    }
+
+    if (price > 2000) {
+        price = price - (price * 0.15);
+    }
+
+    alert("Final Bill = " + price);
+}
+
+// Task 5: Employee Salary Calculator
+function employeeSalary() {
+
+    function calculateSalary(hours) {
+        let rate = 500;
+        if (hours > 40) {
+            return hours * rate * 1.5;
+        } else {
+            return hours * rate;
+        }
+    }
+
+    for (let i = 1; i <= 3; i++) {
+        let name = prompt("Enter employee name:");
+        let hours = parseInt(prompt("Enter hours worked:"));
+
+        let salary = calculateSalary(hours);
+
+        alert("Employee: " + name + "\nSalary: " + salary);
+    }
+}
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
